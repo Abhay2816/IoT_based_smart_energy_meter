@@ -1,6 +1,6 @@
-#define BLYNK_TEMPLATE_ID "TMPL31ID_t874"
-#define BLYNK_AUTH_TOKEN "rHqyDiBWbt6FjHJdtS8sTF2T1R_wkY0G"
-#define BLYNK_TEMPLATE_NAME "IoT Based smart energy meter"
+#define BLYNK_TEMPLATE_ID "ENTER TEMPLATE ID"
+#define BLYNK_AUTH_TOKEN "ENTER TOKEN NAME"
+#define BLYNK_TEMPLATE_NAME "ENTER TEMPLATE NAME"
 
 #include <WiFi.h>
 #include <BlynkSimpleEsp32.h>
@@ -11,30 +11,29 @@
 #include <Wire.h>
 #include "time.h"
 
-// ================= LCD =================
+
 LiquidCrystal_I2C lcd(0x27,16,2);
 
-// ================= WIFI =================
-const char* ssidList[] = {"Airtel_akhi_8514","Circuit_diagram","WIFI3"};
-const char* passList[] = {"Air@15336","circuit2814","PASS3"};
+
+const char* ssidList[] = {"1 WIFI NAME","2 WIFI NAME","3 WIFI NAME"};
+const char* passList[] = {"1 WIFI PASSWORD","2 WIFI PASSWORD","3 WIFI PASSWORD"};
 int wifiCount = 3;
 
-// ================= HARDWARE =================
+
 HardwareSerial pzemSerial(2);
 PZEM004Tv30 pzem(pzemSerial,16,17);
 Preferences pref;
 
-// ================= RESET =================
+
 #define RESET_BUTTON 0
 
-// ================= COST =================
+
 #define COST_PER_UNIT 6.0
 float cost = 0;
 
-// ================= CALIBRATION =================
+
 float powerCalibration = 1.225;
 
-// ================= VARIABLES =================
 float voltage=0,current=0,power=0,energy=0;
 float lastEnergy=0;
 
@@ -50,7 +49,6 @@ unsigned long lastLCD=0;
 
 int screen=0;
 
-// ================= DEFAULT TIME =================
 void setDefaultTime()
 {
   struct tm t;
@@ -66,7 +64,6 @@ void setDefaultTime()
   settimeofday(&now, NULL);
 }
 
-// ================= WIFI =================
 void handleWiFi()
 {
   if(WiFi.status()==WL_CONNECTED){
@@ -88,7 +85,6 @@ void handleWiFi()
   if(i>=wifiCount) i=0;
 }
 
-// ================= RESET =================
 void fullReset()
 {
   dailyEnergy=0;
@@ -116,7 +112,6 @@ BLYNK_WRITE(V8)
   }
 }
 
-// ================= ENERGY =================
 void readEnergy()
 {
   float v=pzem.voltage();
@@ -192,7 +187,7 @@ void clearLine(int line)
 
 void updateLCD()
 {
-  if(millis()-lastLCD < 800) return; // 🔥 faster
+  if(millis()-lastLCD < 800) return; // faster
   lastLCD = millis();
 
   struct tm t;
@@ -247,7 +242,6 @@ void updateLCD()
   if(screen>3) screen=0;
 }
 
-// ================= SETUP =================
 void setup()
 {
   Serial.begin(115200);
@@ -274,13 +268,12 @@ void setup()
 
   pzemSerial.begin(9600,SERIAL_8N1,16,17);
 
-  setDefaultTime();   // 🔥 default time
+  setDefaultTime();   //  default time
 
   WiFi.begin(ssidList[0], passList[0]);
   Blynk.config(BLYNK_AUTH_TOKEN);
 }
 
-// ================= LOOP =================
 void loop()
 {
   handleWiFi();
