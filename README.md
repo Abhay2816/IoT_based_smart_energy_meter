@@ -26,7 +26,7 @@ An IoT-based smart energy meter developed using ESP32 and PZEM-004T to monitor e
 ###  Working
 PZEM-004T measures electrical parameters and sends the data to ESP32. The ESP32 processes the readings, displays them on an LCD, and uploads the data to Blynk IoT Cloud through Wi-Fi.
 
-### 🚀 Future Scope
+###  Future Scope
 - Automatic load control.
 - Energy consumption analysis.
 - Smart home integration.
